@@ -110,6 +110,16 @@ class Language(str, Enum):
     Supports .sv, .svh, .v, .vh files.
     Automatically downloads verible binary.
     """
+    VB = "vb"
+    """Visual Basic language server using vb-lsp (Python + pygls).
+    Supports classic VB3 through VB6 (.bas, .frm, .cls, .ctl) files.
+    Requires vb-lsp to be installed: pip install vb-lsp
+    """
+    POWERBASIC = "powerbasic"
+    """PowerBASIC Console Compiler language server using pbcc-lsp (Python + pygls).
+    Supports PBCC 4 through 6 (.bas, .bi, .inc) files.
+    Requires pbcc-lsp to be installed: pip install pbcc-lsp
+    """
 
     @classmethod
     def iter_all(cls, include_experimental: bool = False) -> Iterable[Self]:
@@ -253,6 +263,10 @@ class Language(str, Enum):
                 return FilenameMatcher("*.m", "*.mlx", "*.mlapp")
             case self.SYSTEMVERILOG:
                 return FilenameMatcher("*.sv", "*.svh", "*.v", "*.vh")
+            case self.VB:
+                return FilenameMatcher("*.bas", "*.frm", "*.cls", "*.ctl", "*.mak", "*.vbp")
+            case self.POWERBASIC:
+                return FilenameMatcher("*.bas", "*.bi", "*.inc")
             case _:
                 raise ValueError(f"Unhandled language: {self}")
 
@@ -438,6 +452,14 @@ class Language(str, Enum):
                 from solidlsp.language_servers.systemverilog_server import SystemVerilogLanguageServer
 
                 return SystemVerilogLanguageServer
+            case self.VB:
+                from solidlsp.language_servers.vb_language_server import VBLanguageServer
+
+                return VBLanguageServer
+            case self.POWERBASIC:
+                from solidlsp.language_servers.powerbasic_language_server import PowerBasicLanguageServer
+
+                return PowerBasicLanguageServer
             case _:
                 raise ValueError(f"Unhandled language: {self}")
 
