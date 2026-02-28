@@ -1,10 +1,12 @@
 import json
 
+from serena.config.serena_config import LanguageBackend
 from serena.jetbrains.jetbrains_plugin_client import JetBrainsPluginClientManager
-from serena.tools import Tool, ToolMarkerDoesNotRequireActiveProject, ToolMarkerOptional
+from serena.project_server import ProjectServerClient
+from serena.tools import Tool, ToolMarkerDoesNotRequireActiveProject
 
 
-class ListQueryableProjectsTool(Tool, ToolMarkerDoesNotRequireActiveProject, ToolMarkerOptional):
+class ListQueryableProjectsTool(Tool, ToolMarkerDoesNotRequireActiveProject):
     """
     Tool for listing all projects that can be queried by the QueryProjectTool.
     """
@@ -20,10 +22,12 @@ class ListQueryableProjectsTool(Tool, ToolMarkerDoesNotRequireActiveProject, Too
         if symbol_access:
             backend = self.agent.get_language_backend()
             if backend.is_jetbrains():
+                # projects with open IDE instances can be queried
                 matched_clients = JetBrainsPluginClientManager().match_clients(registered_projects)
                 relevant_projects = [mc.registered_project for mc in matched_clients]
             else:
-                raise NotImplementedError(f"External symbol access is generally unavailable for language backend {backend.value}")
+                # all projects can be queried via ProjectServer (which instantiates projects dynamically)
+                relevant_projects = registered_projects
         else:
             relevant_projects = registered_projects
 
@@ -35,7 +39,7 @@ class ListQueryableProjectsTool(Tool, ToolMarkerDoesNotRequireActiveProject, Too
         return self._to_json(project_names)
 
 
-class QueryProjectTool(Tool, ToolMarkerDoesNotRequireActiveProject, ToolMarkerOptional):
+class QueryProjectTool(Tool, ToolMarkerDoesNotRequireActiveProject):
     """
     Tool for querying external project information (i.e. information from projects other than the current one),
     by executing a read-only tool.
@@ -53,8 +57,21 @@ class QueryProjectTool(Tool, ToolMarkerDoesNotRequireActiveProject, ToolMarkerOp
         tool = self.agent.get_tool_by_name(tool_name)
         assert tool.is_active(), f"Tool {tool_name} is not active."
         assert tool.is_readonly(), f"Tool {tool_name} is not read-only and cannot be executed in another project."
-        registered_project = self.agent.serena_config.get_registered_project(project_name)
-        assert registered_project is not None, f"Project {project_name} is not registered and cannot be queried."
-        project = registered_project.get_project_instance(self.agent.serena_config)
-        with tool.project_override_context(project):
-            return tool.apply(**json.loads(tool_params_json))  # type: ignore
+        if self._is_project_server_required(tool):
+            client = ProjectServerClient()
+            return client.query_project(project_name, tool_name, tool_params_json)
+        else:
+            registered_project = self.agent.serena_config.get_registered_project(project_name)
+            assert registered_project is not None, f"Project {project_name} is not registered and cannot be queried."
+            project = registered_project.get_project_instance(self.agent.serena_config)
+            with tool.project_override_context(project):
+                return tool.apply(**json.loads(tool_params_json))  # type: ignor
+
+    def _is_project_server_required(self, tool: Tool) -> bool:
+        match self.agent.get_language_backend():
+            case LanguageBackend.JETBRAINS:
+                return False
+            case LanguageBackend.LSP:
+                return tool.is_symbolic()
+            case _:
+                raise NotImplementedError
