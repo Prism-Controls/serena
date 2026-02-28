@@ -326,6 +326,9 @@ markers = [
   "toml: language server running for TOML",
   "matlab: language server running for MATLAB (requires MATLAB R2021b+)",
   "systemverilog: language server running for SystemVerilog (uses verible-verilog-ls)",
+  "vb: language server running for Visual Basic (VB3-VB6, uses vb-lsp)",
+  "powerbasic: language server running for PowerBASIC (PBCC 4-6, uses pbcc-lsp)",
+  "delphi: language server running for Delphi (Delphi 7+, uses delphi-lsp)",
 ]
 
 [tool.codespell]

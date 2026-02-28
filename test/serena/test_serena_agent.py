@@ -37,6 +37,9 @@ def serena_config():
         Language.FSHARP,
         Language.POWERSHELL,
         Language.CPP_CCLS,
+        Language.VB,
+        Language.POWERBASIC,
+        Language.DELPHI,
     ]:
         repo_path = get_repo_path(language)
         if repo_path.exists():
@@ -126,6 +129,9 @@ class TestSerenaAgent:
             pytest.param(Language.FSHARP, "Calculator", "Module", "Calculator.fs", marks=pytest.mark.fsharp),
             pytest.param(Language.POWERSHELL, "function Greet-User ()", "Function", "main.ps1", marks=pytest.mark.powershell),
             pytest.param(Language.CPP_CCLS, "add", "Function", "b.cpp", marks=pytest.mark.cpp),
+            pytest.param(Language.VB, "FormatUserInfo", "Function", "main.bas", marks=pytest.mark.vb),
+            pytest.param(Language.POWERBASIC, "FormatCurrency", "Function", "main.bas", marks=pytest.mark.powerbasic),
+            pytest.param(Language.DELPHI, "CalculateSum", "Function", "main.pas", marks=pytest.mark.delphi),
         ],
         indirect=["serena_agent"],
     )
@@ -201,6 +207,10 @@ class TestSerenaAgent:
             pytest.param(Language.FSHARP, "add", "Calculator.fs", "Program.fs", marks=pytest.mark.fsharp),
             pytest.param(Language.POWERSHELL, "function Greet-User ()", "main.ps1", "main.ps1", marks=pytest.mark.powershell),
             pytest.param(Language.CPP_CCLS, "add", "b.cpp", "a.cpp", marks=pytest.mark.cpp),
+            # VB, PowerBASIC, Delphi: textDocument/references not yet implemented in these LSPs
+            # pytest.param(Language.VB, "CalculateSum", "helper.bas", "main.bas", marks=pytest.mark.vb),
+            # pytest.param(Language.POWERBASIC, "FormatCurrency", "main.bas", "main.bas", marks=pytest.mark.powerbasic),
+            # pytest.param(Language.DELPHI, "CalculateSum", "main.pas", "main.pas", marks=pytest.mark.delphi),
         ],
         indirect=["serena_agent"],
     )
