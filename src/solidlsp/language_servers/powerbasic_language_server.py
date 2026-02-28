@@ -9,12 +9,9 @@ import pathlib
 import shutil
 import threading
 
-from solidlsp.language_servers.common import RuntimeDependency, RuntimeDependencyCollection
 from solidlsp.ls import (
-    DocumentSymbols,
     LanguageServerDependencyProvider,
     LanguageServerDependencyProviderSinglePath,
-    LSPFileBuffer,
     SolidLanguageServer,
 )
 from solidlsp.ls_config import LanguageServerConfig
@@ -51,8 +48,7 @@ class PowerBasicLanguageServer(SolidLanguageServer):
             pbcc_lsp_path = shutil.which("pbcc-lsp")
             if pbcc_lsp_path is None:
                 raise FileNotFoundError(
-                    "pbcc-lsp executable not found on PATH. "
-                    "Install it with: pip install pbcc-lsp (or pip install -e path/to/PBCC_LSP)"
+                    "pbcc-lsp executable not found on PATH. Install it with: pip install pbcc-lsp (or pip install -e path/to/PBCC_LSP)"
                 )
             return pbcc_lsp_path
 
@@ -122,10 +118,9 @@ class PowerBasicLanguageServer(SolidLanguageServer):
 
         # Verify basic capabilities
         # textDocumentSync can be an int (1=Full, 2=Incremental) or an object with a "change" key
-        sync = init_response["capabilities"]["textDocumentSync"]
-        if isinstance(sync, dict):
-            sync = sync.get("change", 0)
-        assert sync in [1, 2], f"Unexpected textDocumentSync value: {sync}"
+        sync_raw = init_response["capabilities"]["textDocumentSync"]
+        sync_value = sync_raw.get("change", 0) if isinstance(sync_raw, dict) else sync_raw
+        assert sync_value in [1, 2], f"Unexpected textDocumentSync value: {sync_value}"
 
         self.server.notify.initialized({})
 

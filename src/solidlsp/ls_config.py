@@ -120,6 +120,12 @@ class Language(str, Enum):
     Supports PBCC 4 through 6 (.bas, .bi, .inc) files.
     Requires pbcc-lsp to be installed: pip install pbcc-lsp
     """
+    DELPHI = "delphi"
+    """Delphi language server using delphi-lsp (Python + pygls).
+    Supports Delphi 7 through 12 (.pas, .dpr, .dpk, .pp, .inc, .dof) files.
+    Distinct from PASCAL (pasls) which targets Free Pascal/Lazarus.
+    Requires delphi-lsp to be installed: pip install delphi-lsp
+    """
 
     @classmethod
     def iter_all(cls, include_experimental: bool = False) -> Iterable[Self]:
@@ -267,6 +273,8 @@ class Language(str, Enum):
                 return FilenameMatcher("*.bas", "*.frm", "*.cls", "*.ctl", "*.mak", "*.vbp")
             case self.POWERBASIC:
                 return FilenameMatcher("*.bas", "*.bi", "*.inc")
+            case self.DELPHI:
+                return FilenameMatcher("*.pas", "*.dpr", "*.dpk", "*.pp", "*.inc", "*.dof")
             case _:
                 raise ValueError(f"Unhandled language: {self}")
 
@@ -460,6 +468,10 @@ class Language(str, Enum):
                 from solidlsp.language_servers.powerbasic_language_server import PowerBasicLanguageServer
 
                 return PowerBasicLanguageServer
+            case self.DELPHI:
+                from solidlsp.language_servers.delphi_language_server import DelphiLanguageServer
+
+                return DelphiLanguageServer
             case _:
                 raise ValueError(f"Unhandled language: {self}")
 
