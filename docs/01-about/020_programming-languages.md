@@ -38,6 +38,8 @@ Some languages require additional installations or setup steps, as noted.
   see the [C/C++ Setup Guide](../03-special-guides/cpp_setup) for details.)
 * **Clojure**
 * **Dart**
+* **Delphi**
+  (requires installation of delphi-lsp: `pip install delphi-lsp`; distinct from the Pascal/Lazarus language server, purpose-built for Delphi 7+ projects)
 * **Elixir**  
   (requires Elixir installation; Expert language server is downloaded automatically)
 * **Elm**  
@@ -71,6 +73,8 @@ Some languages require additional installations or setup steps, as noted.
 * **PHP**  
   (by default, uses the Intelephense language server (language `php`), set `INTELEPHENSE_LICENSE_KEY` environment variable for premium features;
   we also support [Phpactor](https://github.com/phpactor/phpactor) (language `php_phpactor`), which requires PHP 8.1+)
+* **PowerBASIC**
+  (requires installation of pbcc-lsp: `pip install pbcc-lsp`; supports PBCC 4-6 source files)
 * **Python**
 * **R**  
   (requires installation of the `languageserver` R package)
@@ -82,6 +86,8 @@ Some languages require additional installations or setup steps, as noted.
   (requires some [manual setup](../03-special-guides/scala_setup_guide_for_serena); uses Metals LSP)
 * **Swift**
 * **TypeScript**
+* **Visual Basic (VB3-VB6)**
+  (requires installation of vb-lsp: `pip install vb-lsp`; supports classic VB modules, forms, and class files)
 * **Vue**    
   (3.x with TypeScript; requires Node.js v18+ and npm; supports .vue Single File Components with monorepo detection)
 * **YAML**

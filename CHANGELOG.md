@@ -64,6 +64,9 @@ Status of the `main` branch. Changes prior to the next official version change w
   * **Add support for MATLAB** via the official MathWorks MATLAB Language Server. Requires MATLAB R2021b or later and Node.js. Set `MATLAB_PATH` environment variable or configure `matlab_path` in `ls_specific_settings`. Supports .m, .mlx, and .mlapp files with code completion, diagnostics, go-to-definition, find references, document symbols, formatting, and rename.
   * **Add support for Pascal** via the official Pascal Language Server.
   * **C/C++ alternate LS (ccls)**: Add experimental, opt-in support for ccls as an alternative backend to clangd. Enable via `cpp_ccls` in project configuration. Requires `ccls` installed and ideally a `compile_commands.json` at repo root.
+  * **Add support for Delphi** via delphi-lsp language server (requires `pip install delphi-lsp`). Distinct from the existing Pascal/Lazarus language server; purpose-built for Delphi 7+ projects.
+  * **Add support for PowerBASIC** via pbcc-lsp language server (requires `pip install pbcc-lsp`). Supports PBCC 4-6 source files (.bas, .bi, .inc).
+  * **Add support for Visual Basic (VB3-VB6)** via vb-lsp language server (requires `pip install vb-lsp`). Supports classic VB modules, forms, and class files (.bas, .cls, .frm).
 
 
 # 0.1.4
